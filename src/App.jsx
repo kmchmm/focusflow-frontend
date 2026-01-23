@@ -15,7 +15,7 @@ export default function App() {
 //     ? process.env.REACT_APP_API_URL_PROD
 //     : process.env.REACT_APP_API_URL_LOCAL;
 
-  const API_URL = process.env.REACT_APP_API_URL;
+  const API_URL = import.meta.env.VITE_API_URL;
 
   // Fetch tasks from backend on load
   useEffect(() => {
