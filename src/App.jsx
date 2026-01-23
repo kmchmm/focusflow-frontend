@@ -10,6 +10,7 @@ export default function App() {
   const [alert, setAlert] = useState("");
   const [taskTimers, setTaskTimers] = useState({}); // track elapsed per task locally
 
+  // VITE environment variable for backend
   const API_URL = import.meta.env.VITE_API_URL;
 
   // Fetch tasks from backend on load
@@ -25,12 +26,13 @@ export default function App() {
         // Initialize local taskTimers if empty
         const timers = {};
         data.forEach((_, i) => {
-          timers[i] = 0;
+          timers[i] = taskTimers[i] || 0;
         });
         setTaskTimers(timers);
-        // If no selection yet, select first
+        // If no selection yet or invalid, select first task
         if (selectedTask === null || selectedTask >= data.length) setSelectedTask(0);
-      });
+      })
+      .catch((err) => console.error("Failed to fetch tasks:", err));
   };
 
   // Timer logic
@@ -71,9 +73,9 @@ export default function App() {
         const timers = { ...taskTimers, [data.length - 1]: 0 };
         setTaskTimers(timers);
         setTask("");
-        // Only force selection if timer is not running
-        if (!running) setSelectedTask(null);
-      });
+        if (!running) setSelectedTask(data.length - 1);
+      })
+      .catch((err) => console.error("Failed to add task:", err));
   };
 
   const finishSession = () => {
@@ -107,9 +109,10 @@ export default function App() {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ lastSession }),
-    }).then(() => fetchTasks());
+    })
+      .then(() => fetchTasks())
+      .catch((err) => console.error("Failed to update task:", err));
   };
-
 
   const setTimerMinutes = () => {
     const mins = parseInt(inputMinutes);
