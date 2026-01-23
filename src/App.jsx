@@ -10,10 +10,12 @@ export default function App() {
   const [alert, setAlert] = useState("");
   const [taskTimers, setTaskTimers] = useState({}); // track elapsed per task locally
 
-const API_URL =
-  process.env.NODE_ENV === "production"
-    ? process.env.REACT_APP_API_URL_PROD
-    : process.env.REACT_APP_API_URL_LOCAL;
+// const API_URL =
+//   process.env.NODE_ENV === "production"
+//     ? process.env.REACT_APP_API_URL_PROD
+//     : process.env.REACT_APP_API_URL_LOCAL;
+
+  const API_URL = process.env.REACT_APP_API_URL;
 
   // Fetch tasks from backend on load
   useEffect(() => {
