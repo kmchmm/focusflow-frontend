@@ -135,8 +135,6 @@ export default function App() {
     setRunning(true);
   };
 
-  console.log("API_URL:", API_URL);
-
   const minutes = Math.floor(seconds / 60);
   const secs = seconds % 60;
   const progress = ((inputMinutes * 60 - seconds) / (inputMinutes * 60)) * 100;

@@ -7,8 +7,8 @@
     "node": "24.x"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "node vite.build.js",
+    "dev": "node init && vite",
+    "build": "node init && node vite.build.js",
     "preview": "vite preview"
   },
   "dependencies": {
